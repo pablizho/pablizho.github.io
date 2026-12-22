@@ -1,175 +1,173 @@
-// Рендер динамических блоков из content.js.
-// Каждый блок рисуется отдельно и молча пропускается, если его контейнера
-// нет на странице, — одна ошибка не должна оставлять пустым весь сайт.
+// Собирает страницу из content.js, переключает язык и запускает плейблы.
+// Каждый блок рисуется отдельно: ошибка в одном не оставляет пустой всю страницу.
 
-var MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль',
-  'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+var MONTHS = {
+  ru: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+};
+var SHOWN = 5; // сколько пунктов опыта видно сразу
 
-function plural(n, one, few, many) {
-  var m10 = n % 10, m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return one;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
-  return many;
-}
+var lang = 'ru';
+var current = 0;
 
-function parseMonth(s) {
-  var p = s.split('-');
-  return { y: +p[0], m: +p[1] - 1 };
-}
-
-function nowMonth() {
-  var d = new Date();
-  return { y: d.getFullYear(), m: d.getMonth() };
-}
-
-// Длительность считается включительно: «февраль — декабрь» = 11 месяцев.
-function durationText(from, to) {
-  var a = parseMonth(from), b = to ? parseMonth(to) : nowMonth();
-  var total = (b.y - a.y) * 12 + (b.m - a.m) + 1;
-  var y = Math.floor(total / 12), m = total % 12, parts = [];
-  if (y) parts.push(y + ' ' + plural(y, 'год', 'года', 'лет'));
-  if (m) parts.push(m + ' ' + plural(m, 'месяц', 'месяца', 'месяцев'));
-  return parts.join(' ');
-}
-
-function monthText(s) {
-  var p = parseMonth(s), name = MONTHS[p.m];
-  return name.charAt(0).toUpperCase() + name.slice(1) + ' ' + p.y;
-}
-
+function $(sel) { return document.querySelector(sel); }
+function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 function safe(name, fn) {
   try { fn(); } catch (e) { console.error('Блок «' + name + '» не отрисован:', e); }
 }
 
-function renderHeader(t) {
-  var el = document.querySelector('[data-career]');
-  if (el && t.careerStart) el.textContent = 'Опыт в QA: ' + durationText(t.careerStart);
+// ---------- Даты ----------
+function month(s) { var p = s.split('-'); return { y: +p[0], m: +p[1] - 1 }; }
+function ruPlural(n, one, few, many) {
+  var a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return few;
+  return many;
+}
+// Считается включительно: «февраль — декабрь» = 11 месяцев.
+function duration(from, to) {
+  var a = month(from), d = new Date(), b = to ? month(to) : { y: d.getFullYear(), m: d.getMonth() };
+  var total = (b.y - a.y) * 12 + b.m - a.m + 1, y = Math.floor(total / 12), m = total % 12, out = [];
+  if (lang === 'ru') {
+    if (y) out.push(y + ' ' + ruPlural(y, 'год', 'года', 'лет'));
+    if (m) out.push(m + ' ' + ruPlural(m, 'месяц', 'месяца', 'месяцев'));
+  } else {
+    if (y) out.push(y + (y === 1 ? ' year' : ' years'));
+    if (m) out.push(m + (m === 1 ? ' month' : ' months'));
+  }
+  return out.join(' ');
+}
+function monthName(s) {
+  var p = month(s), n = MONTHS[lang][p.m];
+  return n.charAt(0).toUpperCase() + n.slice(1) + '\u00a0' + p.y;
 }
 
-function renderAbout(t) {
-  var el = document.querySelector('[data-lang-content="bioContent"]');
-  if (el) el.innerHTML = t.bioContent;
+// ---------- Разделы ----------
+function renderFacts(t) {
+  $('[data-facts]').innerHTML = t.facts.map(function (f) {
+    return '<li>' + f.replace('{career}', duration(CAREER_START)) + '</li>';
+  }).join('');
 }
 
-// Длинные списки обязанностей сворачиваются: видно первые SHOWN пунктов,
-// остальное — по кнопке.
-var SHOWN = 6;
-
-function renderExperience(t) {
-  var box = document.querySelector('.experience-container');
-  if (!box) return;
-  var html = '';
-  t.experienceContent.forEach(function (job) {
-    var title = job.url
-      ? '<a href="' + job.url + '" target="_blank" rel="noopener">' + job.company + '</a>'
-      : job.company;
-    var period = monthText(job.from) + ' — ' + (job.to ? monthText(job.to) : 'сейчас');
-    var items = job.responsibilities, extra = items.length - SHOWN;
-    html += '<article class="job">' +
-      '<div class="job-head">' +
-        '<h3>' + title + '</h3>' +
-        '<span class="job-role">' + job.position + '</span>' +
-      '</div>' +
-      '<p class="job-period">' + period + ' · ' + durationText(job.from, job.to) + '</p>' +
-      '<ul class="job-list">';
-    items.forEach(function (task, i) {
-      html += '<li' + (extra > 1 && i >= SHOWN ? ' class="is-extra"' : '') + '>' + task + '</li>';
-    });
-    html += '</ul>';
-    if (extra > 1) {
-      html += '<button type="button" class="job-more" data-more="' + extra + '">Ещё ' + extra + '</button>';
-    }
-    html += '</article>';
-  });
-  box.innerHTML = html;
-
-  box.addEventListener('click', function (e) {
-    var btn = e.target.closest('.job-more');
-    if (!btn) return;
-    var job = btn.closest('.job');
-    var open = job.classList.toggle('is-open');
-    btn.textContent = open ? 'Свернуть' : 'Ещё ' + btn.getAttribute('data-more');
-  });
+function renderJobs(t) {
+  $('[data-jobs]').innerHTML = t.jobs.map(function (job) {
+    var name = job.url ? '<a href="' + job.url + '" target="_blank" rel="noopener">' + job.company + '</a>' : job.company;
+    var extra = job.items.length - SHOWN;
+    return '<article class="job"><p class="job-when">' + monthName(job.from) + '\u00a0– ' +
+      (job.to ? monthName(job.to) : t.ui.now) + '<span>' + duration(job.from, job.to) + '</span></p>' +
+      '<div><h3>' + name + '</h3><p class="job-role">' + job.role + '</p><ul>' +
+      job.items.map(function (item, i) { return '<li' + (extra > 1 && i >= SHOWN ? ' class="is-extra"' : '') + '>' + item + '</li>'; }).join('') +
+      '</ul>' + (extra > 1 ? '<button type="button" class="textbtn" data-more aria-expanded="false">' + t.ui.more + '</button>' : '') +
+      '</div></article>';
+  }).join('');
 }
 
-function renderSkills(t) {
-  var box = document.querySelector('.skills-container');
-  if (!box) return;
-  var html = '';
-  Object.keys(t.skillsGroups).forEach(function (key) {
-    var g = t.skillsGroups[key];
-    html += '<div class="skill-group"><h3>' + g.title + '</h3><ul class="tags">';
-    g.skills.forEach(function (s) { html += '<li>' + s + '</li>'; });
-    html += '</ul></div>';
-  });
-  box.innerHTML = html;
-}
-
-function renderPortfolio(t) {
-  var box = document.querySelector('.portfolio-container');
-  if (!box) return;
-  var html = '';
-  t.portfolioContent.forEach(function (item) {
-    html += '<a class="game" href="' + item.link + '" target="_blank" rel="noopener">' +
-      '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy">' +
-      '<span class="game-body">' +
-        '<span class="game-title">' + item.title + '</span>' +
-        '<span class="game-meta">' + item.downloads + ' скачиваний</span>' +
-        '<span class="game-meta"><i class="fas fa-star" aria-hidden="true"></i> ' + item.rating + ' отзывов</span>' +
-      '</span>' +
-    '</a>';
-  });
-  box.innerHTML = html;
+function renderGames() {
+  $('[data-games]').innerHTML = GAMES.map(function (g) {
+    var body = '<img src="' + g.image + '" alt="" width="166" height="296" loading="lazy"><b>' + g.name + '</b><span>' + g.downloads[lang] + '</span>';
+    return '<li>' + (g.link ? '<a href="' + g.link + '" target="_blank" rel="noopener">' + body + '</a>' : '<div>' + body + '</div>') + '</li>';
+  }).join('');
 }
 
 function renderTools(t) {
-  var box = document.querySelector('.tools-container');
-  if (!box || !t.toolsContent) return;
-  var html = '';
-  t.toolsContent.forEach(function (tool) {
-    html += '<a class="tool" href="' + tool.link + '" target="_blank" rel="noopener">' +
-      '<span class="tool-title"><i class="fab fa-github" aria-hidden="true"></i> ' + tool.title + '</span>' +
-      '<span class="tool-stack">' + tool.stack + '</span>' +
-      '<span class="tool-text">' + tool.text + '</span>' +
-    '</a>';
-  });
-  box.innerHTML = html;
+  $('[data-tools]').innerHTML = t.tools.map(function (x) {
+    return '<li><div><h3><a href="https://github.com/pablizho/' + (x.repo || x.name) + '" target="_blank" rel="noopener">' + x.name +
+      '</a></h3><p class="stack">' + x.stack + '</p></div><p>' + x.text + '</p></li>';
+  }).join('');
 }
 
-// Подсветка пункта меню той секции, которую сейчас читают.
-function trackNav() {
-  var links = document.querySelectorAll('.topnav a[href^="#"]');
-  if (!('IntersectionObserver' in window) || !links.length) return;
-  var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      links.forEach(function (a) { a.classList.remove('is-active'); });
-      var a = byId[en.target.id];
-      if (a) {
-        a.classList.add('is-active');
-        // На телефоне меню прокручивается вбок — держим активный пункт в кадре.
-        var nav = a.parentNode.parentNode;
-        if (nav.scrollWidth > nav.clientWidth) {
-          nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
-        }
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(byId).forEach(function (id) {
-    var s = document.getElementById(id);
-    if (s) obs.observe(s);
-  });
+function renderSkills(t) {
+  $('[data-skills]').innerHTML = t.skills.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + s[1] + '</dd></div>'; }).join('');
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-  var t = content.ru;
-  safe('шапка', function () { renderHeader(t); });
-  safe('обо мне', function () { renderAbout(t); });
-  safe('опыт', function () { renderExperience(t); });
-  safe('навыки', function () { renderSkills(t); });
-  safe('игры', function () { renderPortfolio(t); });
+// ---------- Плейблы ----------
+// Игра грузится только по нажатию: страница остаётся лёгкой, звук и WebGL
+// не включаются сами. Одновременно живёт одна игра.
+function renderPicker() {
+  $('[data-picker]').innerHTML = PLAYABLES.map(function (p, i) {
+    return '<button type="button" data-game="' + i + '" aria-pressed="' + (i === current) + '">' +
+      '<img src="Image/icon-' + p.id + '.webp" alt="" width="56" height="56"><span>' + p.name + '</span></button>';
+  }).join('');
+}
+
+function renderGameText() {
+  var p = PLAYABLES[current], ui = CONTENT[lang].ui;
+  $('[data-game-text]').textContent = p.text[lang];
+  $('[data-game-links]').innerHTML =
+    '<a href="projects/' + p.id + '/" target="_blank">' + ui.full + '</a>' +
+    (p.extra ? '<a href="' + p.extra + '" target="_blank">' + p.extraText[lang] + '</a>' : '') +
+    '<a href="' + p.store + '" target="_blank" rel="noopener">' + ui.store + '</a>';
+  var start = $('[data-start]');
+  if (start) start.setAttribute('aria-label', ui.play + ': ' + p.name);
+}
+
+function showPoster() {
+  var p = PLAYABLES[current], ui = CONTENT[lang].ui;
+  $('[data-screen]').innerHTML =
+    '<button type="button" class="poster" data-start><img src="Image/playable-' + p.id + '.jpg" alt="" width="720" height="1280">' +
+    '<span class="poster-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-t="play">' + ui.play + '</span></span></button>';
+  $('[data-stop]').hidden = true;
+  document.documentElement.style.setProperty('--tint', p.tint);
+  renderGameText();
+}
+
+function startGame() {
+  var p = PLAYABLES[current], frame = document.createElement('iframe');
+  frame.src = 'projects/' + p.id + '/index.html';
+  frame.title = p.name;
+  frame.allow = 'autoplay; fullscreen';
+  $('[data-screen]').innerHTML = '';
+  $('[data-screen]').appendChild(frame);
+  $('[data-stop]').hidden = false;
+}
+
+// ---------- Язык ----------
+function pickLang() {
+  var q = new URLSearchParams(location.search).get('lang');
+  if (CONTENT[q]) return q;
+  try { var s = localStorage.getItem('lang'); if (CONTENT[s]) return s; } catch (e) {}
+  return /^(ru|be|uk|kk)/i.test(navigator.language || 'ru') ? 'ru' : 'en';
+}
+
+function setLang(next) {
+  lang = next;
+  var t = CONTENT[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  $('meta[name="description"]').setAttribute('content', t.description);
+  all('[data-t]').forEach(function (el) { el.textContent = t.ui[el.getAttribute('data-t')]; });
+  all('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
+  safe('факты', function () { renderFacts(t); });
+  safe('плейблы', renderGameText);
+  safe('опыт', function () { renderJobs(t); });
+  safe('игры', renderGames);
   safe('инструменты', function () { renderTools(t); });
-  safe('меню', trackNav);
+  safe('навыки', function () { renderSkills(t); });
+}
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('button');
+  if (!b) return;
+  if (b.hasAttribute('data-lang')) {
+    setLang(b.getAttribute('data-lang'));
+    try { localStorage.setItem('lang', lang); } catch (err) {}
+    history.replaceState(null, '', '?lang=' + lang + location.hash);
+  } else if (b.hasAttribute('data-game')) {
+    current = +b.getAttribute('data-game');
+    all('[data-game]').forEach(function (x, i) { x.setAttribute('aria-pressed', i === current); });
+    showPoster();
+  } else if (b.hasAttribute('data-start')) {
+    startGame();
+  } else if (b.hasAttribute('data-stop')) {
+    showPoster();
+    $('[data-start]').focus({ preventScroll: true });
+  } else if (b.hasAttribute('data-more')) {
+    var open = b.closest('.job').classList.toggle('is-open');
+    b.setAttribute('aria-expanded', open);
+    b.textContent = CONTENT[lang].ui[open ? 'less' : 'more'];
+  }
 });
+
+safe('выбор игры', renderPicker);
+safe('экран', showPoster);
+setLang(pickLang());

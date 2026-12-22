@@ -1,236 +1,184 @@
-const content = {
-  ru: {
-    aboutMe: 'Обо мне',
-    experience: 'Опыт работы',
-    skills: 'Навыки',
-    portfolio: 'Портфолио',
-    contact: 'Контакты',
-    bioContent: `<p>Привет! Меня зовут Павел. Я QA engineer, с 2021 года тестирую мобильные игры.</p>
-                 <p>В последние годы я работал в студиях Stereo 7, Playphoria и Finiki Games, где приобрёл опыт работы с Git, Unity и автоматизацией тестирования. Моя специализация – hyper/hybrid casual и tower defense, а также я участвовал в создании мобильных игр на Unity и занимался частичным менеджментом проектов.</p>
-                 <p>Образование началось со школы, продолжилось в строительном колледже, а затем курсы по тестированию от GeekBrains позволили систематизировать знания в области QA. Сейчас развиваюсь в ручном и автоматизированном тестировании, а также в разработке.</p>`,
-    experienceContent: [
+// Все тексты сайта. Страницу по ним собирает app.js.
+// Правите русский текст: поправьте рядом и английский, структура у них одна.
 
-       {
-        company: 'Finiki Games',
-        url: 'https://finiki.games/',
-        position: 'QA Engineer',
-        from: '2024-09',
-        responsibilities: [
-          'Тестирование Match-3 RPG (<a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank">PuzzlerPG</a>)',
-          'Тестирование клиент-серверной архитектуры: проверка работы как на серверной, так и на клиентской стороне',
-          'Изменение и валидация JSON на сервере',
-          'Приемка фичей',
-          'Тестирование в редакторе Unity',
-          'Выполнение стандартных QA задач'
-        ]
-      },
+// Дата начала карьеры: стаж на первом экране считается от неё сам.
+const CAREER_START = '2021-02';
 
-
-      {
-        company: 'Playphoria',
-        url: 'https://www.playphoria.io/',
-        position: 'QA',
-        from: '2021-12', to: '2024-08',
-        responsibilities: [
-          'Тестирование мобильных игр на Android/iOS/Unity',
-          'Тестирование готовых игр, прототипов и внутренней платформы компании',
-          'Регрессионное, интеграционное, функциональное и нефункциональное тестирование',
-          'A/B тестирование',
-          'Сбор логов через Charles, Adb logcat, imazing',
-          'Работа с Git и Unity',
-          'Интеграция с GameAnalytics',
-          'Подготовка и актуализация тестовой документации',
-          'Генерация идей для новых и текущих проектов',
-          'Модерация Discord-серверов',
-          'Загрузка ассетов из Asset Store на сервер компании',
-          'Автоматизация тестирования на Appium',
-          'Работа с Notion, Clickup, Trello',
-          'Загрузка билдов в Google Play и App Store',
-          'Подготовка скриншотов для сторов'
-        ]
-      },
-      
-      {
-        company: 'Stereo 7',
-        url: 'https://www.stereo7.com/',
-        position: 'QA engineer',
-        from: '2021-02', to: '2021-12',
-        responsibilities: [
-          'Поиск и документирование багов в новых фичах билда',
-          'Регрессионное, интеграционное и функциональное тестирование',
-          'Тестирование клиент-серверной архитектуры (Postman)',
-          'Работа с Firebase',
-          'Сбор логов через Charles, Adb logcat, imazing',
-          'Релиз новых версий на Google Play',
-          'A/B тестирование',
-          'Частичное управление проектами',
-          'Работа с Trello, Jira, Confluence',
-          'Customer support'
-        ]
-      },
-      {
-        company: 'VK Testers',
-        position: 'Тестировщик',
-        from: '2020-12', to: '2021-01',
-        responsibilities: [
-          'Тестирование приложений ВКонтакте'
-        ]
-      },
-      {
-        company: 'Utest',
-        position: 'Краудтестер',
-        from: '2020-06', to: '2020-11',
-        responsibilities: [
-          'Написание тест-кейсов',
-          'Составление баг-репортов'
-        ]
-      }
-    ],
-    skillsGroups: {
-      testing: {
-        title: 'Тестирование',
-        skills: [
-          'Функциональное тестирование',
-          'Сквозное тестирование',
-          'Приемочное тестирование',
-          'Тестирование производительности',
-          'Smoke-тестирование',
-          'Регрессионное тестирование',
-          'Ручное тестирование',
-          'Подготовка тестовых данных',
-          'A/B тесты',
-          'Тестирование клиент-серверных приложений'
-        ]
-      },
-      tools: {
-        title: 'Инструменты',
-        skills: [
-          'Android Studio',
-          'Adb logcat',
-          'Imazing',
-          'Selenium IDE',
-          'Trello',
-          'Jira',
-          'Confluence',
-          'Notion',
-          'Firebase',
-          'Game Analytics',
-          'TeamCity',
-          'Appium',
-          'Unity',
-          'Visual Studio C#',
-          'Charles',
-          'Postman',
-          'Git',
-          'MySQL',
-          'Photoshop',
-          'Работа с JSON'
-        ]
-      }
+// Плейблы на первом экране. Файлы лежат в projects/<id>/, обложки и иконки в Image/.
+const PLAYABLES = [
+  {
+    id: 'water-power',
+    name: 'Water Power',
+    tint: '#b9ec7a',
+    store: 'https://play.google.com/store/apps/details?id=com.mountaincreekgames.waterpower',
+    extra: 'projects/water-power-night/',
+    text: {
+      ru: 'Ставьте водяные колёса, расширяйте реку и смотрите, как вокруг растёт город.',
+      en: 'Build water wheels, widen the river and watch the town grow around it.'
     },
-    portfolioContent: [
-      {
-        title: 'Moon Pioneer',
-        image: 'Image/Pioner.jpg',
-        link: 'https://play.google.com/store/apps/details?id=com.norwichsidegames.tothemoon',
-        rating: '56.9 тыс.',
-        downloads: '10 млн+'
-      },
-      {
-        title: 'Oilman',
-        image: 'Image/Oilman.jpg',
-        link: 'https://play.google.com/store/apps/details?id=com.lilacwoodgames.oilman',
-        rating: '28.5 тыс.',
-        downloads: '5 млн+'
-      },
-      {
-        title: 'Idle Lumberjack 2',
-        image: 'Image/Lumberjack.jpg',
-        link: 'https://play.google.com/store/apps/details?id=by.hitbox.magicwoods',
-        rating: '108 тыс.',
-        downloads: '10 млн+'
-      },
-      {
-        title: 'Beekeeper',
-        image: 'Image/Beekeeper.jpg',
-        link: 'https://play.google.com/store/apps/details?id=com.redflowersgames.beekeeper',
-        rating: '3.32 тыс.',
-        downloads: '1 млн+'
-      },
-      {
-        title: 'Water Power',
-        image: 'Image/Water_power.jpg',
-        link: 'https://play.google.com/store/apps/details?id=com.mountaincreekgames.waterpower',
-        rating: '12.9 тыс.',
-        downloads: '1 млн+'
-      },
-      {
-        title: 'Camp Defense',
-        image: 'Image/Camp_Defense.jpg',
-        link: 'https://play.google.com/store/apps/details?id=com.stereo7games.tl',
-        rating: '28.5 тыс.',
-        downloads: '1 млн+'
-      },
-      {
-        title: 'PuzzlerPG',
-        image: 'Image/PuzzlerPG.jpg',
-        link: 'https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg',
-        rating: '749',
-        downloads: '10 тыс.+'
-      }
-    ],
-    contactContent: `
-      <ul class="contact-list">
-        <li><i class="fas fa-envelope"></i> <a href="mailto:pavelsmirnov98@gmail.com">pavelsmirnov98@gmail.com</a></li>
-        <li><i class="fas fa-phone"></i> <a href="tel:+79538075371">+7 (953) 807-53-71</a></li>
-        <li><i class="fas fa-map-marker-alt"></i> Новосибирск, Россия</li>
-        <li><i class="fab fa-telegram"></i> <a href="https://t.me/Zogang" target="_blank">@Zogang</a></li>
-      </ul>
-    `,
-    bannerTitle: 'Павел Бадмаев',
-    bannerSubtitle: 'QA Engineer · мобильные игры',
-    // Стаж в шапке считается от этой даты автоматически (app.js).
-    careerStart: '2021-02',
+    extraText: { ru: 'Ночная версия', en: 'Night version' }
+  },
+  {
+    id: 'moon-pioneer',
+    name: 'Moon Pioneer',
+    tint: '#a9c3d4',
+    store: 'https://play.google.com/store/apps/details?id=com.norwichsidegames.tothemoon',
+    text: {
+      ru: 'Сядьте на Луну, добудьте нефть, запустите завод пластика и улетите на ракете.',
+      en: 'Land on the Moon, pump oil, start a plastic plant and leave on the rocket.'
+    }
+  },
+  {
+    id: 'oil-miner',
+    name: 'Oil Miner',
+    tint: '#ffdc78',
+    store: 'https://play.google.com/store/apps/details?id=com.lilacwoodgames.oilman',
+    text: {
+      ru: 'Спуститесь в шахту с киркой, соберите кристаллы, поставьте насосы и уплывите с острова.',
+      en: 'Go down the mine with a pick, collect crystals, set up pumps and sail off the island.'
+    }
+  }
+];
 
-    // Свои инструменты и проекты с GitHub.
-    toolsContent: [
-      {
-        title: 'adb-bot',
-        stack: 'Python, OpenCV, PyAV',
-        link: 'https://github.com/pablizho/adb-bot',
-        text: 'Один раз записать проход теста на Android и воспроизводить его на любом устройстве. Если шаг упал, скриншот и описание шага сохраняются сами — готовое вложение к баг-репорту.'
-      },
-      {
-        title: 'screen-recorder',
-        stack: 'Python, Win32 GDI, FFmpeg',
-        link: 'https://github.com/pablizho/screen-recorder',
-        text: 'Запись экрана с настоящим курсором в кадре. Стандартный захват Windows курсор не пишет, а видео бага без видимого клика мало что доказывает.'
-      },
-      {
-        title: 'video-compressor',
-        stack: 'Batch, FFmpeg',
-        link: 'https://github.com/pablizho/video-compressor',
-        text: 'Пакетно сжимает папку записей, чтобы они влезали в тикет. Аппаратное кодирование (NVENC / AMF / QSV) определяется пробой, а не по названию видеокарты.'
-      },
-      {
-        title: 'factorio-cheat-panel',
-        stack: 'Lua',
-        link: 'https://github.com/pablizho/factorio-cheat-panel',
-        text: '60+ читов в интерфейсе вместо консольных команд. В подсказке каждой кнопки — вызов API, который она выполняет.'
-      },
-      {
-        title: 'Sorting Belt',
-        stack: 'C#, Unity',
-        link: 'https://github.com/pablizho/Sorting-belt',
-        text: 'Прототип 2D-аркады на Unity: сортировка предметов на конвейере на время.'
-      },
-      {
-        title: 'multiplayer-game',
-        stack: 'FastAPI, PostgreSQL, WebSocket',
-        link: 'https://github.com/pablizho/multiplayer-game',
-        text: 'Игра в кости с аккаунтами, комнатами и обновлениями в реальном времени. Учебный проект, известные баги описаны в README.'
-      }
+// Игры, которые тестировал. Скачивания: Google Play, декабрь 2026.
+const GAMES = [
+  { name: 'Moon Pioneer', image: 'Image/Pioner.jpg', downloads: { ru: '10 млн+ скачиваний', en: '10M+ downloads' }, link: 'https://play.google.com/store/apps/details?id=com.norwichsidegames.tothemoon' },
+  { name: 'Idle Lumberjack 2', image: 'Image/Lumberjack.jpg', downloads: { ru: '10 млн+ скачиваний', en: '10M+ downloads' }, link: 'https://play.google.com/store/apps/details?id=by.hitbox.magicwoods' },
+  { name: 'Oil Miner', image: 'Image/Oilman.jpg', downloads: { ru: '5 млн+ скачиваний', en: '5M+ downloads' }, link: 'https://play.google.com/store/apps/details?id=com.lilacwoodgames.oilman' },
+  { name: 'Water Power', image: 'Image/Water_power.jpg', downloads: { ru: '5 млн+ скачиваний', en: '5M+ downloads' }, link: 'https://play.google.com/store/apps/details?id=com.mountaincreekgames.waterpower' },
+  { name: 'Camp Defense', image: 'Image/Camp_Defense.jpg', downloads: { ru: '1 млн+ скачиваний', en: '1M+ downloads' }, link: 'https://play.google.com/store/apps/details?id=com.stereo7games.tl' },
+  { name: 'Arcane Crystals', image: 'Image/PuzzlerPG.jpg', downloads: { ru: '50 тыс.+ скачиваний', en: '50K+ downloads' }, link: 'https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg' },
+  { name: 'Beekeeper', image: 'Image/Beekeeper.jpg', downloads: { ru: 'Снята с Google Play', en: 'No longer on Google Play' } }
+];
+
+const CONTENT = {
+  ru: {
+    title: 'Павел Бадмаев, QA-инженер мобильных игр',
+    description: 'QA-инженер в мобильных играх с 2021 года: Stereo 7, Playphoria, Finiki Games. На сайте можно поиграть в playable-рекламу, посмотреть опыт и инструменты.',
+    ui: {
+      navExperience: 'Опыт', navGames: 'Игры', navTools: 'Инструменты', navSkills: 'Навыки', navContact: 'Контакты',
+      name: 'Павел Бадмаев',
+      lead: 'QA-инженер. Тестирую мобильные игры с 2021 года и делаю к ним playable-рекламу.',
+      write: 'Написать в Telegram', mail: 'Почта',
+      pick: 'Поиграйте прямо здесь',
+      play: 'Играть', stop: 'Остановить игру', full: 'На весь экран', store: 'Игра в Google Play',
+      playableNote: 'Каждая реклама умещается в один HTML-файл до 1 МБ и не обращается к сети. Сделаны на three.js под слабые Android-телефоны.',
+      experience: 'Опыт', games: 'Игры, которые я тестировал',
+      gamesNote: 'Вместе их скачали больше 30 миллионов раз. Данные Google Play, декабрь 2026.',
+      tools: 'Инструменты, которые я написал', toolsNote: 'Первые три сделал для своей работы в тестировании. Весь код открыт на GitHub.',
+      skills: 'Навыки', contact: 'Контакты',
+      contactText: 'Открыт к позициям в игровом и продуктовом QA, удалённо или с релокацией. Тестовое задание сделаю.',
+      city: 'Новосибирск, Россия',
+      more: 'Показать ещё', less: 'Свернуть', now: 'сейчас'
+    },
+    facts: ['{career} в QA', '10+ релизов', 'Новосибирск, удалённо'],
+    jobs: [
+      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', items: [
+        'Тестирую match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (раньше PuzzlerPG)',
+        'Проверяю клиент-серверную часть с обеих сторон, правлю и валидирую JSON на сервере',
+        'Принимаю фичи и тестирую их в редакторе Unity'
+      ] },
+      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'QA', from: '2021-12', to: '2024-08', items: [
+        'Тестировал готовые игры, прототипы и внутреннюю платформу компании на Android, iOS и в Unity',
+        'Регрессионное, интеграционное, функциональное и нефункциональное тестирование, A/B-тесты',
+        'Автоматизация на Appium',
+        'Загрузка билдов в Google Play и App Store, скриншоты для сторов',
+        'Сбор логов через Charles, adb logcat и iMazing',
+        'Интеграция с GameAnalytics',
+        'Подготовка и актуализация тестовой документации',
+        'Идеи для новых и текущих проектов',
+        'Модерация Discord-серверов, загрузка ассетов из Asset Store на сервер компании'
+      ] },
+      { company: 'Stereo 7', url: 'https://www.stereo7.com/', role: 'QA Engineer', from: '2021-02', to: '2021-12', items: [
+        'Искал и описывал баги в новых фичах',
+        'Проверял клиент-серверную архитектуру через Postman',
+        'Выпускал новые версии в Google Play, проводил A/B-тесты',
+        'Работал с Firebase, собирал логи через Charles, adb logcat и iMazing',
+        'Отвечал игрокам в поддержке, частично вёл проекты'
+      ] },
+      { company: 'VK Testers', role: 'Тестировщик', from: '2020-12', to: '2021-01', items: ['Тестирование приложений ВКонтакте'] },
+      { company: 'uTest', role: 'Краудтестер', from: '2020-06', to: '2020-11', items: ['Тест-кейсы и баг-репорты'] }
+    ],
+    tools: [
+      { name: 'adb-bot', stack: 'Python, OpenCV, PyAV', text: 'Один раз записать проход теста на Android и повторять его на любом устройстве. Если шаг упал, скриншот и описание шага сохраняются сами: готовое вложение к баг-репорту.' },
+      { name: 'screen-recorder', stack: 'Python, Win32 GDI, FFmpeg', text: 'Запись экрана с настоящим курсором в кадре. Стандартный захват Windows курсор не пишет, а видео бага без видимого клика мало что доказывает.' },
+      { name: 'video-compressor', stack: 'Batch, FFmpeg', text: 'Сжимает папку записей, чтобы они влезали в тикет. Аппаратное кодирование определяется пробой, а не по названию видеокарты.' },
+      { name: 'factorio-cheat-panel', stack: 'Lua', text: '60+ читов для Factorio в интерфейсе вместо консольных команд. В подсказке каждой кнопки виден вызов API, который она выполняет.' },
+      { name: 'Sorting Belt', repo: 'Sorting-belt', stack: 'C#, Unity', text: 'Прототип 2D-аркады: сортировка мусора с конвейера, раунды по 60 секунд.' },
+      { name: 'multiplayer-game', stack: 'FastAPI, PostgreSQL, WebSocket', text: 'Кости с аккаунтами, комнатами и обновлениями в реальном времени. Учебный проект, известные баги описаны в README.' }
+    ],
+    skills: [
+      ['Тестирование', 'Функциональное, регрессионное, сквозное, приёмочное и smoke-тестирование, производительность, клиент-сервер, A/B-тесты, тестовые данные'],
+      ['Логи и сеть', 'Charles, Postman, adb logcat, iMazing, JSON'],
+      ['Автоматизация', 'Appium, Selenium IDE, Python'],
+      ['Движок и код', 'Unity, Visual Studio, C#, Android Studio, Git, MySQL, TeamCity'],
+      ['Аналитика', 'Firebase, GameAnalytics'],
+      ['Процессы', 'Jira, Confluence, Trello, Notion, ClickUp']
     ]
   },
-  // Аналогичная структура для других языков (en, zh и т.д.) при необходимости
+
+  en: {
+    title: 'Pavel Badmaev, mobile games QA engineer',
+    description: 'QA engineer in mobile games since 2021: Stereo 7, Playphoria, Finiki Games. Play the playable ads right on the page, then see the experience and the tools.',
+    ui: {
+      navExperience: 'Experience', navGames: 'Games', navTools: 'Tools', navSkills: 'Skills', navContact: 'Contact',
+      name: 'Pavel Badmaev',
+      lead: 'QA engineer. I have tested mobile games since 2021, and I build playable ads for them.',
+      write: 'Message on Telegram', mail: 'Email',
+      pick: 'Play one right here',
+      play: 'Play', stop: 'Stop the game', full: 'Full screen', store: 'The game on Google Play',
+      playableNote: 'Each ad is a single HTML file under 1 MB that makes no network requests. Built with three.js for low-end Android phones.',
+      experience: 'Experience', games: 'Games I tested',
+      gamesNote: 'Downloaded more than 30 million times in total. Google Play data, December 2026.',
+      tools: 'Tools I wrote', toolsNote: 'I made the first three for my own testing work. All of the code is open on GitHub.',
+      skills: 'Skills', contact: 'Contact',
+      contactText: 'Open to QA roles in games and product, remote or with relocation. Test assignments are welcome.',
+      city: 'Novosibirsk, Russia',
+      more: 'Show more', less: 'Show less', now: 'now'
+    },
+    facts: ['{career} in QA', '10+ releases', 'Novosibirsk, remote'],
+    jobs: [
+      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', items: [
+        'Testing the match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (formerly PuzzlerPG)',
+        'Checking the client-server part from both sides, editing and validating JSON on the server',
+        'Accepting features and testing them in the Unity editor'
+      ] },
+      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'QA', from: '2021-12', to: '2024-08', items: [
+        'Tested released games, prototypes and the company\'s internal platform on Android, iOS and in Unity',
+        'Regression, integration, functional and non-functional testing, A/B tests',
+        'Test automation with Appium',
+        'Build uploads to Google Play and the App Store, store screenshots',
+        'Log capture with Charles, adb logcat and iMazing',
+        'GameAnalytics integration',
+        'Wrote and maintained test documentation',
+        'Ideas for new and current projects',
+        'Discord server moderation, Asset Store uploads to the company server'
+      ] },
+      { company: 'Stereo 7', url: 'https://www.stereo7.com/', role: 'QA Engineer', from: '2021-02', to: '2021-12', items: [
+        'Found and documented bugs in new features',
+        'Tested the client-server architecture with Postman',
+        'Released new versions on Google Play, ran A/B tests',
+        'Worked with Firebase, captured logs with Charles, adb logcat and iMazing',
+        'Handled customer support and part of the project management'
+      ] },
+      { company: 'VK Testers', role: 'Tester', from: '2020-12', to: '2021-01', items: ['Testing VKontakte apps'] },
+      { company: 'uTest', role: 'Crowd tester', from: '2020-06', to: '2020-11', items: ['Test cases and bug reports'] }
+    ],
+    tools: [
+      { name: 'adb-bot', stack: 'Python, OpenCV, PyAV', text: 'Record an Android test path once and replay it on any device. A failed step saves a screenshot and its own description, ready to attach to a bug report.' },
+      { name: 'screen-recorder', stack: 'Python, Win32 GDI, FFmpeg', text: 'Screen capture with the real cursor in the frame. Windows capture leaves it out, and a bug video without a visible click proves little.' },
+      { name: 'video-compressor', stack: 'Batch, FFmpeg', text: 'Compresses a folder of recordings so they fit in a ticket. Hardware encoding is found by probing, not by reading the GPU name.' },
+      { name: 'factorio-cheat-panel', stack: 'Lua', text: '60+ Factorio cheats behind an interface instead of console commands. Each button\'s tooltip shows the API call it runs.' },
+      { name: 'Sorting Belt', repo: 'Sorting-belt', stack: 'C#, Unity', text: 'A 2D arcade prototype: sort rubbish off a conveyor in 60-second rounds.' },
+      { name: 'multiplayer-game', stack: 'FastAPI, PostgreSQL, WebSocket', text: 'A dice game with accounts, rooms and live updates. A learning project; its known bugs are listed in the README.' }
+    ],
+    skills: [
+      ['Testing', 'Functional, regression, end-to-end, acceptance and smoke testing, performance, client-server, A/B tests, test data'],
+      ['Logs and network', 'Charles, Postman, adb logcat, iMazing, JSON'],
+      ['Automation', 'Appium, Selenium IDE, Python'],
+      ['Engine and code', 'Unity, Visual Studio, C#, Android Studio, Git, MySQL, TeamCity'],
+      ['Analytics', 'Firebase, GameAnalytics'],
+      ['Process', 'Jira, Confluence, Trello, Notion, ClickUp']
+    ]
+  }
 };
