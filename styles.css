@@ -53,7 +53,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .who { grid-area: who; align-self: end; }
 .pick { grid-area: pick; align-self: start; }
-.device { grid-area: device; align-self: center; display: grid; justify-items: center; gap: 14px; }
+.device { grid-area: device; align-self: start; display: grid; justify-items: center; gap: 14px; }
 
 .photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin-bottom: 18px; }
 h1 { font: 800 clamp(44px, 6.1vw, 78px)/.98 var(--display); letter-spacing: -.035em; }
