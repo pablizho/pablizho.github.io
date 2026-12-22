@@ -50,7 +50,7 @@ const CONTENT = {
     title: 'Павел Бадмаев, QA-инженер мобильных игр',
     description: 'QA-инженер в мобильных играх с 2021 года: Stereo 7, Playphoria, Finiki Games. На сайте можно поиграть в playable-рекламу, посмотреть опыт и инструменты.',
     ui: {
-      navExperience: 'Опыт', navGames: 'Игры', navTools: 'Инструменты', navSkills: 'Навыки', navContact: 'Контакты',
+      navDoes: 'Что умею', navExperience: 'Опыт', navGames: 'Игры', navContact: 'Контакты',
       name: 'Павел Бадмаев',
       lead: 'QA-инженер. Тестирую мобильные игры с 2021 года и делаю playable-рекламу для Playphoria.',
       write: 'Написать в Telegram', mail: 'Почта',
@@ -59,8 +59,8 @@ const CONTENT = {
       playableNote: 'Каждая реклама умещается в один HTML-файл до 1 МБ и не обращается к сети. Сделаны на three.js под слабые Android-телефоны.',
       experience: 'Опыт', games: 'Игры, которые я тестировал',
       gamesNote: 'Вместе их скачали больше 30 миллионов раз. Данные Google Play, декабрь 2026.',
-      tools: 'Инструменты, которые я написал', toolsNote: 'Первые три сделал для своей работы в тестировании. Весь код открыт на GitHub.',
-      skills: 'Навыки', contact: 'Контакты',
+      does: 'Что я умею', doesNote: 'Мой основной инструмент сейчас: нейросети. Я понимаю, как устроено то, что они делают, и проверяю результат замерами, а не на глаз.',
+      contact: 'Контакты',
       contactText: 'Открыт к позициям в игровом и продуктовом QA, удалённо или с релокацией. Тестовое задание сделаю.',
       more: 'Показать ещё', less: 'Свернуть', now: 'сейчас'
     },
@@ -97,21 +97,25 @@ const CONTENT = {
       { company: 'VK Testers', role: 'Тестировщик', from: '2020-12', to: '2021-01', items: ['Тестирование приложений ВКонтакте'] },
       { company: 'uTest', role: 'Краудтестер', from: '2020-06', to: '2020-11', items: ['Тест-кейсы и баг-репорты'] }
     ],
-    tools: [
-      { name: 'adb-bot', stack: 'Python, OpenCV, PyAV', text: 'Один раз записать проход теста на Android и повторять его на любом устройстве. Если шаг упал, скриншот и описание шага сохраняются сами: готовое вложение к баг-репорту.' },
-      { name: 'screen-recorder', stack: 'Python, Win32 GDI, FFmpeg', text: 'Запись экрана с настоящим курсором в кадре. Стандартный захват Windows курсор не пишет, а видео бага без видимого клика мало что доказывает.' },
-      { name: 'video-compressor', stack: 'Batch, FFmpeg', text: 'Сжимает папку записей, чтобы они влезали в тикет. Аппаратное кодирование определяется пробой, а не по названию видеокарты.' },
-      { name: 'factorio-cheat-panel', stack: 'Lua', text: '60+ читов для Factorio в интерфейсе вместо консольных команд. В подсказке каждой кнопки виден вызов API, который она выполняет.' },
-      { name: 'Sorting Belt', repo: 'Sorting-belt', stack: 'C#, Unity', text: 'Прототип 2D-аркады: сортировка мусора с конвейера, раунды по 60 секунд.' },
-      { name: 'multiplayer-game', stack: 'FastAPI, PostgreSQL, WebSocket', text: 'Кости с аккаунтами, комнатами и обновлениями в реальном времени. Учебный проект, известные баги описаны в README.' }
-    ],
-    skills: [
-      ['Тестирование', 'Функциональное, регрессионное, сквозное, приёмочное и smoke-тестирование, производительность, клиент-сервер, A/B-тесты, тестовые данные'],
-      ['Логи и сеть', 'Charles, Postman, adb logcat, iMazing, JSON'],
-      ['Автоматизация', 'Appium, Selenium IDE, Python'],
-      ['Движок и код', 'Unity, Visual Studio, C#, Android Studio, Git, MySQL, TeamCity'],
-      ['Аналитика', 'Firebase, GameAnalytics'],
-      ['Процессы', 'Jira, Confluence, Trello, Notion, ClickUp']
+    does: [
+      { name: 'Playable-реклама и браузерные игры',
+        text: 'Переношу уровень мобильной игры из Unity в браузер: модели, анимации, баланс и звук беру из самой игры. На выходе один HTML-файл до 1 МБ, который принимают рекламные сети. Делаю и свои игры, в том числе онлайн на шестерых с сервером и ботами.',
+        tools: 'three.js, WebGL, GLSL, JavaScript, Vite, Node.js, Unity, Blender, MRAID' },
+      { name: 'Оптимизация под слабые телефоны',
+        text: 'Меряю FPS, рывки и холодный запуск на настоящем Redmi Note 11, а не на компьютере. Нахожу, что тормозит: шейдеры, отрисовка, размер. Ночная версия Water Power стала вдвое легче: 0,98 МБ вместо 1,93.',
+        tools: 'adb, профилирование GPU и CPU, сжатие моделей, текстур и звука' },
+      { name: 'Разработка с ИИ-агентами',
+        text: 'Ставлю задачу с измеримым критерием, веду несколько агентов параллельно, а результат проверяют отдельный агент и автотесты. Собрал для этого библиотеку из 18 своих скиллов и хуков, которые не дают агенту сломать проект.',
+        tools: 'Claude Code, Codex, MCP, субагенты, скиллы, хуки, Git' },
+      { name: 'Видео, картинки и звук нейросетями',
+        text: 'Делаю рекламные ролики для мобильных игр: сценарий, раскадровка, стартовые кадры, промпт и разбор результата по кадрам. С сентября 2026 провёл больше 700 генераций видео и веду журнал того, что сработало и почему.',
+        tools: 'Seedance, MiniMax, GPT Image, ElevenLabs, FFmpeg' },
+      { name: 'Сервисы на открытых моделях',
+        text: 'Разворачиваю нейросети на арендованных видеокартах и собираю из них рабочие программы. Пример: голосовой переводчик для живого разговора. Он распознаёт речь, переводит и отвечает голосом говорящего.',
+        tools: 'Whisper, Qwen, llama.cpp, Python, FastAPI, WebSocket, Cloudflare' },
+      { name: 'Тестирование и автоматизация',
+        text: 'Регресс, клиент-сервер, аналитика, A/B-тесты и релизы в сторы. Если готового инструмента нет, пишу свой: <a href="https://github.com/pablizho/adb-bot" target="_blank" rel="noopener">adb-bot</a> повторяет записанный тест на любом Android, <a href="https://github.com/pablizho/screen-recorder" target="_blank" rel="noopener">screen-recorder</a> снимает экран вместе с курсором.',
+        tools: 'Charles, Postman, adb logcat, iMazing, Appium, Firebase, GameAnalytics, Jira' }
     ]
   },
 
@@ -119,7 +123,7 @@ const CONTENT = {
     title: 'Pavel Badmaev, mobile games QA engineer',
     description: 'QA engineer in mobile games since 2021: Stereo 7, Playphoria, Finiki Games. Play the playable ads right on the page, then see the experience and the tools.',
     ui: {
-      navExperience: 'Experience', navGames: 'Games', navTools: 'Tools', navSkills: 'Skills', navContact: 'Contact',
+      navDoes: 'What I do', navExperience: 'Experience', navGames: 'Games', navContact: 'Contact',
       name: 'Pavel Badmaev',
       lead: 'QA engineer. I have tested mobile games since 2021, and I build playable ads for Playphoria.',
       write: 'Message on Telegram', mail: 'Email',
@@ -128,8 +132,8 @@ const CONTENT = {
       playableNote: 'Each ad is a single HTML file under 1 MB that makes no network requests. Built with three.js for low-end Android phones.',
       experience: 'Experience', games: 'Games I tested',
       gamesNote: 'Downloaded more than 30 million times in total. Google Play data, December 2026.',
-      tools: 'Tools I wrote', toolsNote: 'I made the first three for my own testing work. All of the code is open on GitHub.',
-      skills: 'Skills', contact: 'Contact',
+      does: 'What I do', doesNote: 'AI is my main tool. I understand how the things it makes work, and I check the result by measuring, not by eye.',
+      contact: 'Contact',
       contactText: 'Open to QA roles in games and product, remote or with relocation. Test assignments are welcome.',
       more: 'Show more', less: 'Show less', now: 'now'
     },
@@ -166,21 +170,24 @@ const CONTENT = {
       { company: 'VK Testers', role: 'Tester', from: '2020-12', to: '2021-01', items: ['Testing VKontakte apps'] },
       { company: 'uTest', role: 'Crowd tester', from: '2020-06', to: '2020-11', items: ['Test cases and bug reports'] }
     ],
-    tools: [
-      { name: 'adb-bot', stack: 'Python, OpenCV, PyAV', text: 'Record an Android test path once and replay it on any device. A failed step saves a screenshot and its own description, ready to attach to a bug report.' },
-      { name: 'screen-recorder', stack: 'Python, Win32 GDI, FFmpeg', text: 'Screen capture with the real cursor in the frame. Windows capture leaves it out, and a bug video without a visible click proves little.' },
-      { name: 'video-compressor', stack: 'Batch, FFmpeg', text: 'Compresses a folder of recordings so they fit in a ticket. Hardware encoding is found by probing, not by reading the GPU name.' },
-      { name: 'factorio-cheat-panel', stack: 'Lua', text: '60+ Factorio cheats behind an interface instead of console commands. Each button\'s tooltip shows the API call it runs.' },
-      { name: 'Sorting Belt', repo: 'Sorting-belt', stack: 'C#, Unity', text: 'A 2D arcade prototype: sort rubbish off a conveyor in 60-second rounds.' },
-      { name: 'multiplayer-game', stack: 'FastAPI, PostgreSQL, WebSocket', text: 'A dice game with accounts, rooms and live updates. A learning project; its known bugs are listed in the README.' }
-    ],
-    skills: [
-      ['Testing', 'Functional, regression, end-to-end, acceptance and smoke testing, performance, client-server, A/B tests, test data'],
-      ['Logs and network', 'Charles, Postman, adb logcat, iMazing, JSON'],
-      ['Automation', 'Appium, Selenium IDE, Python'],
-      ['Engine and code', 'Unity, Visual Studio, C#, Android Studio, Git, MySQL, TeamCity'],
-      ['Analytics', 'Firebase, GameAnalytics'],
-      ['Process', 'Jira, Confluence, Trello, Notion, ClickUp']
+    does: [
+      { name: 'Playable ads and browser games',
+        text: 'I bring a level of a mobile game from Unity to the browser, with the models, animations, balance and sound taken from the game itself. The result is one HTML file under 1 MB that ad networks accept. I also make my own games, including an online one for six players with a server and bots.',
+        tools: 'three.js, WebGL, GLSL, JavaScript, Vite, Node.js, Unity, Blender, MRAID' },
+      { name: 'Optimisation for low-end phones',
+        text: 'I measure FPS, stutters and cold start on a real Redmi Note 11, not on a desktop, and find what slows the game down: shaders, drawing or size. The night version of Water Power is now half the weight: 0.98 MB instead of 1.93.',
+        tools: 'adb, GPU and CPU profiling, model, texture and audio compression' },
+      { name: 'Development with AI agents',
+        text: 'I set a task with a measurable criterion and run several agents in parallel; a separate agent and automated tests check the result. For this I built a library of 18 skills of my own, plus hooks that keep an agent from breaking the project.',
+        tools: 'Claude Code, Codex, MCP, subagents, skills, hooks, Git' },
+      { name: 'Video, images and sound with AI',
+        text: 'I make ad videos for mobile games: script, storyboard, start frames, prompt and a frame-by-frame review of the result. Since September 2026 I have run more than 700 video generations and keep a log of what worked and why.',
+        tools: 'Seedance, MiniMax, GPT Image, ElevenLabs, FFmpeg' },
+      { name: 'Services on open models',
+        text: 'I deploy neural networks on rented GPUs and build working software from them. One example is a voice interpreter for live conversation: it recognises speech, translates it and answers in the speaker\'s own voice.',
+        tools: 'Whisper, Qwen, llama.cpp, Python, FastAPI, WebSocket, Cloudflare' },
+      { name: 'Testing and automation',
+        text: 'Regression, client-server, analytics, A/B tests and store releases. When there is no ready tool, I write one: <a href="https://github.com/pablizho/adb-bot" target="_blank" rel="noopener">adb-bot</a> replays a recorded test on any Android, <a href="https://github.com/pablizho/screen-recorder" target="_blank" rel="noopener">screen-recorder</a> captures the screen together with the cursor.',
+        tools: 'Charles, Postman, adb logcat, iMazing, Appium, Firebase, GameAnalytics, Jira' }
     ]
-  }
-};
+  }};

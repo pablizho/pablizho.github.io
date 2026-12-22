@@ -72,15 +72,10 @@ function renderGames() {
   }).join('');
 }
 
-function renderTools(t) {
-  $('[data-tools]').innerHTML = t.tools.map(function (x) {
-    return '<li><div><h3><a href="https://github.com/pablizho/' + (x.repo || x.name) + '" target="_blank" rel="noopener">' + x.name +
-      '</a></h3><p class="stack">' + x.stack + '</p></div><p>' + x.text + '</p></li>';
+function renderDoes(t) {
+  $('[data-does]').innerHTML = t.does.map(function (x) {
+    return '<li><h3>' + x.name + '</h3><p>' + x.text + '</p><p class="stack">' + x.tools + '</p></li>';
   }).join('');
-}
-
-function renderSkills(t) {
-  $('[data-skills]').innerHTML = t.skills.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + s[1] + '</dd></div>'; }).join('');
 }
 
 // ---------- Плейблы ----------
@@ -143,8 +138,7 @@ function setLang(next) {
   safe('плейблы', renderGameText);
   safe('опыт', function () { renderJobs(t); });
   safe('игры', renderGames);
-  safe('инструменты', function () { renderTools(t); });
-  safe('навыки', function () { renderSkills(t); });
+  safe('что умею', function () { renderDoes(t); });
 }
 
 document.addEventListener('click', function (e) {
