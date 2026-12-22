@@ -113,7 +113,7 @@ main > section { padding: 76px 0; border-bottom: 1px solid var(--line); scroll-m
 main > section:last-child { border-bottom: 0; }
 main h2 { font: 700 30px/1.14 var(--display); letter-spacing: -.022em; text-wrap: balance; }
 h3 { font: 700 20px/1.25 var(--display); letter-spacing: -.01em; }
-.note { margin-top: 12px; color: var(--soft); max-width: 40em; }
+.note { text-wrap: balance; margin-top: 12px; color: var(--soft); max-width: 40em; }
 .row { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px 64px; }
 
 .job { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 32px; padding-bottom: 38px; }
@@ -136,8 +136,8 @@ h3 { font: 700 20px/1.25 var(--display); letter-spacing: -.01em; }
 .games span { display: block; color: var(--soft); font-size: 15px; line-height: 1.35; margin-top: 3px; }
 .games a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
-.does { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 72px; margin-top: 40px; }
-.does h3 { font-size: 22px; text-wrap: balance; }
+.does { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; margin-top: 36px; }
+.does h3 { font-size: 20px; text-wrap: balance; }
 .does li > p { margin-top: 10px; text-wrap: pretty; }
 .does .stack { color: var(--soft); font-size: 15.5px; line-height: 1.45; }
 
@@ -148,6 +148,7 @@ h3 { font: 700 20px/1.25 var(--display); letter-spacing: -.01em; }
 
 /* ---------- Уже ---------- */
 @media (max-width: 1020px) {
+  .does { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { column-gap: 40px; }
   .row { grid-template-columns: 1fr; }
   .games { grid-template-columns: repeat(7, 138px); gap: 14px; overflow-x: auto; margin-left: -24px; margin-right: -24px; padding: 0 24px 12px; scroll-snap-type: x proximity; scroll-padding: 24px; }
@@ -176,7 +177,7 @@ h3 { font: 700 20px/1.25 var(--display); letter-spacing: -.01em; }
   main > section { padding: 52px 0; }
   main h2 { font-size: 26px; }
   .job, .does { grid-template-columns: 1fr; }
-  .does { gap: 34px; margin-top: 30px; }
+  .does { gap: 28px; margin-top: 26px; }
   .job-when span { display: inline; }
   .job-when span::before { content: ", "; }
   .job { padding-bottom: 32px; }
