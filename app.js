@@ -42,9 +42,7 @@ function monthName(s) {
   return n.charAt(0).toUpperCase() + n.slice(1) + '\u00a0' + p.y;
 }
 
-// Работа закончилась, а месяц ухода не указан (ended без to): пишем только начало.
 function period(job, t) {
-  if (job.ended && !job.to) return monthName(job.from);
   return monthName(job.from) + '\u00a0– ' + (job.to ? monthName(job.to) : t.ui.now) + '<span>' + duration(job.from, job.to) + '</span>';
 }
 

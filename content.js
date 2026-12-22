@@ -66,12 +66,12 @@ const CONTENT = {
     },
     facts: ['5+ лет в QA', '10+ релизов', 'Работаю удалённо'],
     jobs: [
-      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'Разработчик playable-рекламы', from: '2026-07', items: [
+      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'Разработчик playable-рекламы', from: '2026-08', items: [
         'Сделал плейблы для Water Power, Moon Pioneer и Oil Miner: three.js, один HTML-файл до 1 МБ',
         'Собираю их под требования рекламных сетей: AppLovin, Mintegral, Google, Meta, Unity Ads, TikTok',
         'Оптимизирую загрузку, FPS и размер под слабые Android-телефоны'
       ] },
-      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', ended: true, items: [
+      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', to: '2026-09', items: [
         'Тестировал match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (раньше PuzzlerPG)',
         'Проверял клиент-серверную часть с обеих сторон, правил и валидировал JSON на сервере',
         'Принимал фичи и тестировал их в редакторе Unity'
@@ -135,12 +135,12 @@ const CONTENT = {
     },
     facts: ['5+ years in QA', '10+ releases', 'Working remotely'],
     jobs: [
-      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'Playable ads developer', from: '2026-07', items: [
+      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'Playable ads developer', from: '2026-08', items: [
         'Built the playables for Water Power, Moon Pioneer and Oil Miner: three.js, a single HTML file under 1 MB each',
         'Package them to the ad networks\' requirements: AppLovin, Mintegral, Google, Meta, Unity Ads, TikTok',
         'Optimise loading, FPS and file size for low-end Android phones'
       ] },
-      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', ended: true, items: [
+      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', to: '2026-09', items: [
         'Tested the match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (formerly PuzzlerPG)',
         'Checked the client-server part from both sides, edited and validated JSON on the server',
         'Accepted features and tested them in the Unity editor'
