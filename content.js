@@ -1,15 +1,11 @@
 // Все тексты сайта. Страницу по ним собирает app.js.
 // Правите русский текст: поправьте рядом и английский, структура у них одна.
 
-// Дата начала карьеры: стаж на первом экране считается от неё сам.
-const CAREER_START = '2021-02';
-
 // Плейблы на первом экране. Файлы лежат в projects/<id>/, обложки и иконки в Image/.
 const PLAYABLES = [
   {
     id: 'water-power',
     name: 'Water Power',
-    tint: '#b9ec7a',
     store: 'https://play.google.com/store/apps/details?id=com.mountaincreekgames.waterpower',
     extra: 'projects/water-power-night/',
     text: {
@@ -21,7 +17,6 @@ const PLAYABLES = [
   {
     id: 'moon-pioneer',
     name: 'Moon Pioneer',
-    tint: '#a9c3d4',
     store: 'https://play.google.com/store/apps/details?id=com.norwichsidegames.tothemoon',
     text: {
       ru: 'Сядьте на Луну, добудьте нефть, запустите завод пластика и улетите на ракете.',
@@ -31,7 +26,6 @@ const PLAYABLES = [
   {
     id: 'oil-miner',
     name: 'Oil Miner',
-    tint: '#ffdc78',
     store: 'https://play.google.com/store/apps/details?id=com.lilacwoodgames.oilman',
     text: {
       ru: 'Спуститесь в шахту с киркой, соберите кристаллы, поставьте насосы и уплывите с острова.',
@@ -58,7 +52,7 @@ const CONTENT = {
     ui: {
       navExperience: 'Опыт', navGames: 'Игры', navTools: 'Инструменты', navSkills: 'Навыки', navContact: 'Контакты',
       name: 'Павел Бадмаев',
-      lead: 'QA-инженер. Тестирую мобильные игры с 2021 года и делаю к ним playable-рекламу.',
+      lead: 'QA-инженер. Тестирую мобильные игры с 2021 года и делаю playable-рекламу для Playphoria.',
       write: 'Написать в Telegram', mail: 'Почта',
       pick: 'Поиграйте прямо здесь',
       play: 'Играть', stop: 'Остановить игру', full: 'На весь экран', store: 'Игра в Google Play',
@@ -68,15 +62,19 @@ const CONTENT = {
       tools: 'Инструменты, которые я написал', toolsNote: 'Первые три сделал для своей работы в тестировании. Весь код открыт на GitHub.',
       skills: 'Навыки', contact: 'Контакты',
       contactText: 'Открыт к позициям в игровом и продуктовом QA, удалённо или с релокацией. Тестовое задание сделаю.',
-      city: 'Новосибирск, Россия',
       more: 'Показать ещё', less: 'Свернуть', now: 'сейчас'
     },
-    facts: ['{career} в QA', '10+ релизов', 'Новосибирск, удалённо'],
+    facts: ['5+ лет в QA', '10+ релизов', 'Работаю удалённо'],
     jobs: [
-      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', items: [
-        'Тестирую match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (раньше PuzzlerPG)',
-        'Проверяю клиент-серверную часть с обеих сторон, правлю и валидирую JSON на сервере',
-        'Принимаю фичи и тестирую их в редакторе Unity'
+      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'Разработчик playable-рекламы', from: '2026-07', items: [
+        'Сделал плейблы для Water Power, Moon Pioneer и Oil Miner: three.js, один HTML-файл до 1 МБ',
+        'Собираю их под требования рекламных сетей: AppLovin, Mintegral, Google, Meta, Unity Ads, TikTok',
+        'Оптимизирую загрузку, FPS и размер под слабые Android-телефоны'
+      ] },
+      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', ended: true, items: [
+        'Тестировал match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (раньше PuzzlerPG)',
+        'Проверял клиент-серверную часть с обеих сторон, правил и валидировал JSON на сервере',
+        'Принимал фичи и тестировал их в редакторе Unity'
       ] },
       { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'QA', from: '2021-12', to: '2024-08', items: [
         'Тестировал готовые игры, прототипы и внутреннюю платформу компании на Android, iOS и в Unity',
@@ -123,7 +121,7 @@ const CONTENT = {
     ui: {
       navExperience: 'Experience', navGames: 'Games', navTools: 'Tools', navSkills: 'Skills', navContact: 'Contact',
       name: 'Pavel Badmaev',
-      lead: 'QA engineer. I have tested mobile games since 2021, and I build playable ads for them.',
+      lead: 'QA engineer. I have tested mobile games since 2021, and I build playable ads for Playphoria.',
       write: 'Message on Telegram', mail: 'Email',
       pick: 'Play one right here',
       play: 'Play', stop: 'Stop the game', full: 'Full screen', store: 'The game on Google Play',
@@ -133,15 +131,19 @@ const CONTENT = {
       tools: 'Tools I wrote', toolsNote: 'I made the first three for my own testing work. All of the code is open on GitHub.',
       skills: 'Skills', contact: 'Contact',
       contactText: 'Open to QA roles in games and product, remote or with relocation. Test assignments are welcome.',
-      city: 'Novosibirsk, Russia',
       more: 'Show more', less: 'Show less', now: 'now'
     },
-    facts: ['{career} in QA', '10+ releases', 'Novosibirsk, remote'],
+    facts: ['5+ years in QA', '10+ releases', 'Working remotely'],
     jobs: [
-      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', items: [
-        'Testing the match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (formerly PuzzlerPG)',
-        'Checking the client-server part from both sides, editing and validating JSON on the server',
-        'Accepting features and testing them in the Unity editor'
+      { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'Playable ads developer', from: '2026-07', items: [
+        'Built the playables for Water Power, Moon Pioneer and Oil Miner: three.js, a single HTML file under 1 MB each',
+        'Package them to the ad networks\' requirements: AppLovin, Mintegral, Google, Meta, Unity Ads, TikTok',
+        'Optimise loading, FPS and file size for low-end Android phones'
+      ] },
+      { company: 'Finiki Games', url: 'https://finiki.games/', role: 'QA Engineer', from: '2024-09', ended: true, items: [
+        'Tested the match-3 RPG <a href="https://play.google.com/store/apps/details?id=com.finiki.ac.puzzlerpg" target="_blank" rel="noopener">Arcane Crystals</a> (formerly PuzzlerPG)',
+        'Checked the client-server part from both sides, edited and validated JSON on the server',
+        'Accepted features and tested them in the Unity editor'
       ] },
       { company: 'Playphoria', url: 'https://www.playphoria.io/', role: 'QA', from: '2021-12', to: '2024-08', items: [
         'Tested released games, prototypes and the company\'s internal platform on Android, iOS and in Unity',

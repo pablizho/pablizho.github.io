@@ -42,10 +42,16 @@ function monthName(s) {
   return n.charAt(0).toUpperCase() + n.slice(1) + '\u00a0' + p.y;
 }
 
+// Работа закончилась, а месяц ухода не указан (ended без to): пишем только начало.
+function period(job, t) {
+  if (job.ended && !job.to) return monthName(job.from);
+  return monthName(job.from) + '\u00a0– ' + (job.to ? monthName(job.to) : t.ui.now) + '<span>' + duration(job.from, job.to) + '</span>';
+}
+
 // ---------- Разделы ----------
 function renderFacts(t) {
   $('[data-facts]').innerHTML = t.facts.map(function (f) {
-    return '<li>' + f.replace('{career}', duration(CAREER_START)) + '</li>';
+    return '<li>' + f + '</li>';
   }).join('');
 }
 
@@ -53,8 +59,7 @@ function renderJobs(t) {
   $('[data-jobs]').innerHTML = t.jobs.map(function (job) {
     var name = job.url ? '<a href="' + job.url + '" target="_blank" rel="noopener">' + job.company + '</a>' : job.company;
     var extra = job.items.length - SHOWN;
-    return '<article class="job"><p class="job-when">' + monthName(job.from) + '\u00a0– ' +
-      (job.to ? monthName(job.to) : t.ui.now) + '<span>' + duration(job.from, job.to) + '</span></p>' +
+    return '<article class="job"><p class="job-when">' + period(job, t) + '</p>' +
       '<div><h3>' + name + '</h3><p class="job-role">' + job.role + '</p><ul>' +
       job.items.map(function (item, i) { return '<li' + (extra > 1 && i >= SHOWN ? ' class="is-extra"' : '') + '>' + item + '</li>'; }).join('') +
       '</ul>' + (extra > 1 ? '<button type="button" class="textbtn" data-more aria-expanded="false">' + t.ui.more + '</button>' : '') +
@@ -107,7 +112,6 @@ function showPoster() {
     '<button type="button" class="poster" data-start><img src="Image/playable-' + p.id + '.jpg" alt="" width="720" height="1280">' +
     '<span class="poster-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-t="play">' + ui.play + '</span></span></button>';
   $('[data-stop]').hidden = true;
-  document.documentElement.style.setProperty('--tint', p.tint);
   renderGameText();
 }
 
